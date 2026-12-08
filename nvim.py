@@ -60,6 +60,7 @@ class NvimHandler:
         await asyncio.to_thread(self._send_to_nvim, info, data)
 
     def _send_to_nvim(self, info, data):
+        print(data)
         nvim = pynvim.attach("socket", path=info["socket"])
 
         # Example commands

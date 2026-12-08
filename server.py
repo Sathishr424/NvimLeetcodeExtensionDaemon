@@ -30,6 +30,7 @@ class Server:
     async def open_problem(self, request):
         try:
             data = await request.json()
+            print(data)
             await NvimHandler().send(self.registry, data)
             return web.Response(text="ok")
         except Exception as e:
